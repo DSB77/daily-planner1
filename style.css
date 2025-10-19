@@ -1,0 +1,232 @@
+/* ====== БАЗА ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #0077ff;
+  --primary-dark: #005fcc;
+  --bg: #f4f6f9;
+  --text: #222;
+  --text-light: #555;
+  --white: #fff;
+  --danger: #e74c3c;
+  --danger-dark: #c0392b;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --radius: 16px;
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* ====== HEADER ====== */
+.header {
+  background: linear-gradient(90deg, var(--primary), #00aaff);
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  letter-spacing: 0.5px;
+  animation: slideDown 0.6s ease-out;
+}
+
+/* ====== MAIN ====== */
+.main {
+  flex: 1;
+  width: 90%;
+  max-width: 900px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ====== ФОРМА ====== */
+.task-form {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  animation: fadeIn 0.5s ease;
+}
+
+.task-form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.task-form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  border-left: 4px solid var(--primary);
+  padding-left: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group span {
+  color: var(--danger);
+}
+
+input[type="text"],
+textarea {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.2);
+  outline: none;
+}
+
+.btn {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ====== СПИСОК ЗАДАЧ ====== */
+.task-list h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  border-left: 4px solid var(--primary);
+  padding-left: 0.5rem;
+}
+
+.tasks-container {
+  display: grid;
+  gap: 1rem;
+}
+
+.task-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.task-card h3 {
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.4rem;
+}
+
+.task-card p {
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.delete-btn {
+  align-self: flex-end;
+  background: var(--danger);
+  color: var(--white);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.delete-btn:hover {
+  background: var(--danger-dark);
+  transform: scale(1.05);
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* ====== АДАПТИВ ====== */
+@media (max-width: 600px) {
+  .main {
+    width: 95%;
+  }
+  .btn,
+  .delete-btn {
+    width: 100%;
+  }
+}
+
+/* ====== АНИМАЦИИ ====== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
